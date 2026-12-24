@@ -23,7 +23,18 @@ let start
 $('#home').addEventListener('touchstart',e=>start=e.touches[0],{passive:true})
 $('#home').addEventListener('touchend',e=>{if(!start)return;let dx=e.changedTouches[0].clientX-start.clientX;if(Math.abs(dx)>65&&Math.abs(e.changedTouches[0].clientY-start.clientY)<50)show(slide+(dx<0?1:-1))})
 const dlg=$('dialog')
+all('.shortcut').forEach((b,i)=>b.onclick=()=>all('.project')[i].click())
+all('.project img').forEach((img,i)=>{
+ const full=new Image()
+ full.fetchPriority='high'
+ full.onload=()=>{
+  img.src=full.src
+  if(dlg.open && dlg.dataset.photo===String(i)) $('dialog img').src=full.src
+ }
+ full.src=img.dataset.full
+})
 all('.project').forEach((b,n)=>b.onclick=()=>{
+ dlg.dataset.photo=String(n)
  $('dialog img').src=b.querySelector('img').src
  $('dialog h3').textContent=b.querySelector('h3').textContent
  $('dialog p').textContent=n?t('A circular ceiling light frames the cars on display. Track lighting and a warm wash of light bring out the black and gold lettering on the showroom wall.','تنعكس الإضاءة الدائرية على السيارات، وتبرز الإضاءة الموجّهة حروف الشعار السوداء والذهبية على حائط المعرض.'):t('Suspended lighting follows the length of the customer lounge. Small groups of armchairs leave a clear route from the glazed entrance.','تمتد وحدات الإضاءة المعلّقة بطول صالة الانتظار. يترك توزيع المقاعد في مجموعات صغيرة ممرًا واضحًا من المدخل الزجاجي.')
@@ -86,6 +97,6 @@ $('form').onsubmit=e=>{
 }
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:.15,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:580,easing:'ease-out'});io.unobserve(e.target)}}))
- all('.pad').forEach(el=>io.observe(el))
+ all('.pad:not(#work)').forEach(el=>io.observe(el))
 }
 })()

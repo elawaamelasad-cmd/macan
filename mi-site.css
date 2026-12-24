@@ -109,3 +109,21 @@ footer{font-size:9px;letter-spacing:.8px}.tabs{margin-top:19px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 #scenes picture{display:contents}
 @media(max-width:680px){#scenes picture img{object-position:center 54%}}
+.hero{position:relative}
+.quick{position:absolute;inset-inline-end:var(--pad);bottom:120px;display:flex;gap:12px}
+.shortcut{display:block;position:relative;border:1px solid #fff9;width:130px;height:148px;overflow:hidden;border-radius:3px;text-align:start}
+.shortcut img{object-position:center 38%;transition:transform .4s}
+.shortcut span{position:absolute;inset:auto 0 0;padding:25px 9px 9px;font:500 13px/1.25 var(--sans);background:linear-gradient(transparent,#100b06db 53%);color:white}
+.shortcut:hover img{transform:scale(1.07)}
+.project div{aspect-ratio:4/5;max-height:72svh;background:#292019}
+.project img{object-position:50% 41%}
+#work{padding-top:clamp(36px,5vw,80px)}
+@media(max-width:1100px){
+.quick{position:static;gap:14px;margin:0 0 32px}
+.shortcut{display:flex;width:auto;align-items:center;height:auto;border:none;gap:9px;max-width:195px}
+.shortcut img{width:56px;height:66px;border-radius:2px;border:1px solid #fff8}
+.shortcut span{position:static;background:none;padding:0;max-width:100px;text-shadow:0 1px 3px black}
+.intro{padding:52px 0 32px}
+.hero{min-height:max(680px,100svh)}
+}
+@media(max-width:680px){.project div{aspect-ratio:4/5}.quick{gap:20px}.shortcut{flex:1}.shortcut span{font-size:12px}.hero{padding-bottom:20px}.intro{padding-top:32px}.shortcut img{width:48px;height:60px}.project img{object-position:center 42%}}
