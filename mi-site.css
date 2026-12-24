@@ -1,5 +1,8 @@
-@font-face{font-family:Alex;src:url(alexandria.woff2)}@font-face{font-family:Plex;src:url(plex-arabic-400.woff2)}
-:root{--paper:#f6f3ec;--ink:#201c17;--gold:#ebcb91;--muted:#685e53;--accent:#835b2c;--display:Baskerville,'Times New Roman',serif;--sans:'Avenir Next',Arial,sans-serif;--pad:6vw;--bar:94px}
+@font-face{font-family:Cormorant;src:url(cormorant-garamond.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Plex;src:url(plex-300.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Plex;src:url(plex-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--paper:#f6f3ec;--ink:#201c17;--gold:#ebcb91;--muted:#685e53;--accent:#835b2c;--display:Cormorant,'Times New Roman',serif;--sans:Manrope,Arial,sans-serif;--pad:6vw;--bar:94px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}body{font:17px/1.6 var(--sans);color:var(--ink);background:var(--paper)}
 img{display:block;width:100%;height:100%;object-fit:cover}a,button{color:inherit;text-decoration:none}button{border:none;background:none;cursor:pointer;padding:0}input,button,select,textarea{font:inherit}svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;flex:none}button,a{transition:color .3s,background .3s,border-color .3s}a:hover,button:hover{color:var(--accent)}:focus-visible{outline:3px solid #c38c43;outline-offset:4px}
@@ -11,7 +14,7 @@ header.solid,header.open{background:#1e1b16fa}header.solid .bar{height:75px}
 .brand img{width:69px;height:auto}.solid .brand img{width:56px}
 nav,.tools{gap:clamp(20px,2.6vw,48px);font-size:15px;font-weight:500}
 nav{margin-inline-start:7vw}.tools{gap:24px}
-#language{font-family:Plex,Arial;font-size:17px}#menu{display:none}
+#language{font-family:Manrope,Plex,Arial;font-size:17px}#menu{display:none}
 .outline,.primary,.under{gap:19px;justify-content:center;width:fit-content;font-weight:500}
 .outline{border:1px solid #f2dbb9b0;padding:10px 19px;border-radius:2px}
 .outline svg,.under svg{width:17px}
@@ -24,12 +27,12 @@ header a:hover,header button:hover,.night a:hover,#home a:hover{color:var(--gold
 #scenes:after{content:'';background:linear-gradient(90deg,#100d09b8,transparent 80%),linear-gradient(#130e094d,transparent 38%,#100c0966 82%,#100c09c9)}
 .hero{min-height:max(690px,100svh);display:flex;flex-direction:column;padding-block:var(--bar) 36px}
 .intro{padding:64px 0;margin-block:auto}
-.eyebrow,small,#caption,footer{font-size:12px;line-height:1.55;font-weight:600;letter-spacing:2.1px;text-transform:uppercase;color:var(--accent)}
+.eyebrow,small,#caption,footer{font-size:12px;line-height:1.55;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent)}
 .eyebrow{display:flex;gap:16px;align-items:center}
 .eyebrow:before{content:'';width:44px;height:1px;background:currentColor}
 .night,#home{--accent:var(--gold);--muted:#d2cbc0}
-h1,h2,h3,output,.stats span{font:400 clamp(66px,7.6vw,130px)/.99 var(--display);letter-spacing:-.042em}
-h1{margin:22px 0}em{font-weight:400;color:var(--accent)}
+h1,h2,h3,output,.stats span{font:500 clamp(63px,7.4vw,126px)/.98 var(--display);letter-spacing:-.032em}
+h1{margin:22px 0}em{font-style:normal;font-weight:inherit;color:var(--accent)}
 p{color:var(--muted);line-height:1.7;max-width:59ch}
 .intro p{font-size:clamp(17px,1.38vw,22px);color:#f4ede4}
 .actions{margin-top:36px;gap:34px}
@@ -82,7 +85,7 @@ dialog::backdrop{background:#0a0907cf}body:has(dialog[open]){overflow:hidden}
 #close{position:absolute;top:15px;right:15px;background:#171410a8;font-size:28px}
 [hidden]{display:none!important}
 :lang(ar){letter-spacing:0}
-html[lang=ar]{--sans:Plex,Arial;--display:Alex,Arial}
+html[lang=ar]{--sans:Manrope,Plex,Arial;--display:Manrope,Plex,Arial}
 [dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{line-height:1.4;font-size:clamp(34px,4vw,66px)}
 [dir=rtl] h1{font-size:clamp(38px,5vw,85px)}[dir=rtl] h3{font-size:26px}
 [dir=rtl] em{font-style:normal}[dir=rtl] .primary svg{transform:scaleX(-1)}[dir=rtl] #scenes:after{transform:scaleX(-1)}[dir=rtl] .eyebrow,[dir=rtl] small,[dir=rtl] #caption{font-size:16px}
@@ -95,7 +98,7 @@ html[lang=ar]{--sans:Plex,Arial;--display:Alex,Arial}
 :root{--bar:72px;--pad:5.5vw}body{font-size:16px}.tools{gap:16px}.outline{font-size:13px;padding:9px 12px;gap:8px}.brand img,.solid .brand img{width:48px}header.solid .bar{height:65px}
 .hero{min-height:max(630px,100svh);padding-bottom:26px}.intro{padding:80px 0 60px;margin-bottom:0}
 #scenes img:first-child{object-position:48% center}#scenes:after{background:linear-gradient(#120d0955,transparent 22%,#110d0999 46%,#100d09eb)}
-h1{font-size:clamp(41px,12vw,72px);line-height:1.05;margin:16px 0}.intro p{font-size:16px;max-width:34ch}.eyebrow,small{font-size:11px}
+h1{font-size:clamp(37px,11.6vw,71px);line-height:1.05;margin:16px 0}.intro p{font-size:16px;max-width:34ch}.eyebrow,small{font-size:11px}
 .actions{gap:19px;margin-top:26px}.primary,.under{font-size:14px;gap:8px}.primary{padding:14px 16px}.under{gap:5px}
 .rail{gap:12px}.pager{gap:7px;font-size:11px}.pager button{width:38px;height:38px}#count{margin-left:5px}.progress{width:40px}#caption{font-size:9px;letter-spacing:1px;text-align:end;max-width:130px}
 .projects,dialog[open]{grid-template-columns:1fr;gap:32px}.project div{aspect-ratio:1}.project h3{margin:14px 0 4px}
@@ -127,3 +130,40 @@ footer{font-size:9px;letter-spacing:.8px}.tabs{margin-top:19px}
 .hero{min-height:max(680px,100svh)}
 }
 @media(max-width:680px){.project div{aspect-ratio:4/5}.quick{gap:20px}.shortcut{flex:1}.shortcut span{font-size:12px}.hero{padding-bottom:20px}.intro{padding-top:32px}.shortcut img{width:48px;height:60px}.project img{object-position:center 42%}}
+
+html{font-synthesis:none}
+h1,h2,h3{text-wrap:balance}
+h1{margin-block:24px 26px}
+h2{letter-spacing:-.028em;line-height:1.06}
+h3{font-weight:550}
+nav,.outline,.primary,.under,.tools,label,summary{font-weight:550}
+p{line-height:1.72}
+output,#area,.stats span,.pager,#split bdi,#contact a[dir=ltr]{font-family:Manrope,Plex,Arial,sans-serif;font-weight:500;font-variant-numeric:tabular-nums}
+output{font-size:clamp(23px,2.65vw,45px);letter-spacing:-.038em;line-height:1.3}
+.stats span{line-height:1.15;letter-spacing:-.04em}
+#language{font-size:16px;font-weight:500}
+html[lang=ar] body{font-weight:300;font-size:19px}
+html[lang=ar] :is(h1,h2,h3,small,label,button,summary,nav,.outline,.under,.primary,.eyebrow,footer){font-weight:500;letter-spacing:normal}
+html[lang=ar] :is(h1,h2,h3){line-height:1.22}
+html[lang=ar] h1{font-size:clamp(48px,6vw,94px)}
+html[lang=ar] h2{font-size:clamp(36px,4.3vw,68px)}
+html[lang=ar] .intro p{font-size:clamp(19px,1.6vw,25px)}
+html[lang=ar] .note{font-size:15px}
+html[lang=ar] .stats small{font-size:14px}
+html[lang=ar] nav{font-size:17px}
+html[lang=ar] #language{font-size:14px}
+@media(max-width:680px){
+ html[lang=ar] .intro h1{font-size:10.7vw}
+ html[lang=ar] .intro p{font-size:18px}
+ html[lang=ar] body{font-size:18px}
+ .intro p{font-size:15.5px;line-height:1.6}
+ h1{margin:17px 0 20px}
+ h2{font-size:clamp(37px,10.4vw,49px)}
+ .stats span{font-size:36px}
+ output{font-size:clamp(19px,6.1vw,32px)}
+ .actions{gap:16px}
+ .actions .primary,.actions .under{font-size:clamp(12px,3.55vw,15px)}
+ .result .primary{font-size:13px}
+ html[lang=ar] .actions a{font-size:15px}
+ .shortcut span{font-size:11.5px}
+}
